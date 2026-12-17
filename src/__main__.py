@@ -226,7 +226,7 @@ def release_label(app_name: str, source: str) -> str:
     return ""
 
 def bundle_version(patches: Path) -> str:
-    match = re.search(r"patches-(\d[\w.]*)\.mpp$", Path(patches).name)
+    match = re.search(r"-(\d[\w.]*)\.mpp$", Path(patches).name)
     if not match:
         raise RuntimeError(f"cannot read the bundle version from {Path(patches).name}")
     return match.group(1)

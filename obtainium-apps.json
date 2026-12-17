@@ -29,6 +29,13 @@
       "additionalSettings": "{\"apkFilterRegEx\":\"^chessable-\"}"
     },
     {
+      "id": "com.chessimprovement.chessis",
+      "url": "https://github.com/ilaumjd/Morphe-AutoBuilds",
+      "author": "ilaumjd",
+      "name": "Chessis (Brokenn)",
+      "additionalSettings": "{\"apkFilterRegEx\":\"^chessis-\"}"
+    },
+    {
       "id": "com.discord",
       "url": "https://github.com/ilaumjd/Morphe-AutoBuilds",
       "author": "ilaumjd",
@@ -111,6 +118,13 @@
       "author": "ilaumjd",
       "name": "Reddit (Adobo)",
       "additionalSettings": "{\"apkFilterRegEx\":\"^reddit-\"}"
+    },
+    {
+      "id": "com.Slack",
+      "url": "https://github.com/ilaumjd/Morphe-AutoBuilds",
+      "author": "ilaumjd",
+      "name": "Slack (Slick Android)",
+      "additionalSettings": "{\"apkFilterRegEx\":\"^slack-\"}"
     },
     {
       "id": "com.snowcorp.stickerly.android",

@@ -9,6 +9,22 @@
       "arches": ["arm64-v8a"]
     },
     {
+      "app_name": "slack",
+      "title": "Slack",
+      "package": "com.Slack",
+      "source": "slick",
+      "release_suffix": true,
+      "arches": ["arm64-v8a"]
+    },
+    {
+      "app_name": "chessis",
+      "title": "Chessis",
+      "package": "com.chessimprovement.chessis",
+      "source": "brokenn",
+      "release_suffix": true,
+      "arches": ["arm64-v8a"]
+    },
+    {
       "app_name": "chess",
       "title": "Chess.com",
       "source": "noams",

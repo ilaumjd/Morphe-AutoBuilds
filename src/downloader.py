@@ -130,7 +130,12 @@ def download_required(source: str) -> tuple[list[Path], str]:
     downloaded_files = []
 
     for repo_info in repos_info[1:]:
-        if "gitlab" in repo_info:
+        if "forgejo" in repo_info:
+            release = utils.detect_forgejo_release(
+                repo_info["forgejo"], repo_info["repo"], repo_info.get("tag", "latest")
+            )
+            logging.info(f"{repo_info['forgejo']}/{repo_info['repo']}: {release['tag_name']}")
+        elif "gitlab" in repo_info:
             release = utils.detect_gitlab_release(repo_info["gitlab"], repo_info.get("tag", "latest"))
             logging.info(f"{repo_info['gitlab']}: {release['tag_name']}")
         else:

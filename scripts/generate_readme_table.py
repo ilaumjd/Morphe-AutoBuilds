@@ -63,7 +63,9 @@ def source_info(source: str) -> tuple[str, str | None]:
     title = entries[0].get("title") or entries[0]["name"]
     repo = next(
         (
-            f"https://gitlab.com/{e['gitlab']}" if "gitlab" in e else f"https://github.com/{e['user']}/{e['repo']}"
+            f"https://gitlab.com/{e['gitlab']}" if "gitlab" in e
+            else f"{e['forgejo'].rstrip('/')}/{e['repo']}" if "forgejo" in e
+            else f"https://github.com/{e['user']}/{e['repo']}"
             for e in entries[1:]
             if e.get("repo") != "morphe-cli"
         ),

@@ -1,0 +1,9 @@
+{
+  "org": "chess-improvement-apps",
+  "name": "chessis-chess-analysis",
+  "type": "BUNDLE",
+  "arch": "arm64-v8a",
+  "dpi": "120-640dpi",
+  "package": "com.chessimprovement.chessis",
+  "version": "22.3"
+}

@@ -15,6 +15,8 @@ from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from src.utils import detect_forgejo_release
 
 # Config fields that only affect the README and Obtainium links, not what gets built:
 # changing them must not trigger a rebuild.
@@ -60,6 +62,8 @@ def gitlab_release(project: str, tag: str) -> dict:
 
 
 def release_for(entry: dict) -> dict:
+    if "forgejo" in entry:
+        return detect_forgejo_release(entry["forgejo"], entry["repo"], entry.get("tag", "latest"))
     if "gitlab" in entry:
         return gitlab_release(entry["gitlab"], entry.get("tag", "latest"))
     user, repo = entry["user"], entry["repo"]
@@ -88,12 +92,17 @@ def source_state(source: str) -> list[dict]:
                 "id": asset["id"],
                 "name": asset["name"],
                 "size": asset["size"],
-                "updated_at": asset["updated_at"],
+                "updated_at": asset.get("updated_at", asset.get("created_at")), 
             }
             for asset in release.get("assets", [])
             if asset["name"].endswith(".mpp")
         ]
-        repository = entry["gitlab"] if "gitlab" in entry else f"{entry['user']}/{entry['repo']}"
+        if "forgejo" in entry:
+            repository = f"{entry['forgejo'].rstrip('/')}/{entry['repo']}"
+        elif "gitlab" in entry:
+            repository = entry["gitlab"]
+        else:
+            repository = f"{entry['user']}/{entry['repo']}"
         state.append(
             {
                 "repository": repository,

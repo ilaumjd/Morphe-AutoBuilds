@@ -294,6 +294,22 @@ def detect_github_release(user: str, repo: str, tag: str = "latest") -> dict:
 
     return data
 
+def detect_forgejo_release(base_url: str, repository: str, tag: str = "latest") -> dict:
+    """Return a Forgejo-compatible release from a Forgejo instance (e.g. Codeberg)."""
+    base = base_url.rstrip("/")
+    if tag == "latest":
+        url = f"{base}/api/v1/repos/{repository}/releases/latest"
+    else:
+        url = f"{base}/api/v1/repos/{repository}/releases/tags/{tag}"
+    response = session.get(
+        url,
+        headers={"Accept": "application/json", "User-Agent": "Morphe-AutoBuilds/1.0"},
+        timeout=30,
+    )
+    response.raise_for_status()
+    return response.json()
+
+
 def detect_gitlab_release(project: str, tag: str = "latest") -> dict:
     """Return the newest stable GitLab release of ``project`` in GitHub-release shape."""
     from urllib.parse import quote

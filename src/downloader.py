@@ -275,6 +275,20 @@ def download_platform(
         for version in candidates:
             if not version:
                 continue
+            if config.get('match_version_code'):
+                # Populate the per-ABI version-code map even when the app version is
+                # pinned. Without this, APKMirror may return a same-version bundle for
+                # another ABI/build, which Morphe then rejects as incompatible.
+                code = utils.get_version_code(config["package"], patches, version, config.get("arch", ""))
+                if code is None:
+                    utils.get_supported_versions(config["package"], cli, patches)
+                    code = utils.get_version_code(config["package"], patches, version, config.get("arch", ""))
+                if not code:
+                    raise UnknownPatchCompatibilityError(
+                        f"Cannot determine the patch-compatible version code for {app_name} "
+                        f"v{version} ({config.get('arch', 'universal')}); refusing to pick an arbitrary APK variant."
+                    )
+                config['version_code'] = code
             # Prefer an original that is already stored: no store lookup needed.
             cached = cached_apk(app_name, version, arch or "universal")
             if cached:
@@ -284,14 +298,6 @@ def download_platform(
                     f"Original APK is not cached: {app_name} v{version} ({arch or 'universal'})"
                 )
                 continue
-            if config.get('match_version_code'):
-                # Apps whose store variants differ per build (e.g. Instagram): pick the
-                # exact build the patches were written against.
-                code = utils.get_version_code(config["package"], patches, version, config.get("arch", ""))
-                if code:
-                    config['version_code'] = code
-                else:
-                    config.pop('version_code', None)
             download_link = platform_module.get_download_link(version, app_name, config)
             if not download_link:
                 last_error = ValueError(f"No download link found for {app_name} version {version}")

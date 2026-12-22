@@ -50,6 +50,7 @@ def load_patch_rules(app_name: str, source: str) -> list[str]:
     options_path = Path("patches") / f"{app_name}-{source}.options.json"
     if options_path.exists():
         args.append(f"--options-file={options_path}")
+        args.append("--options-update")
     patches_path = Path("patches") / f"{app_name}-{source}.txt"
     if not patches_path.exists():
         return args

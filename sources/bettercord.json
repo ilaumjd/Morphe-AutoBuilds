@@ -1,0 +1,5 @@
+[
+  { "name": "bettercord", "title": "Bettercord" },
+  { "user": "MorpheApp", "repo": "morphe-cli", "tag": "latest" },
+  { "user": "Kevz-ozz", "repo": "Bettercord-Patches", "tag": "latest" }
+]

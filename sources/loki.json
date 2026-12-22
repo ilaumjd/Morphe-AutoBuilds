@@ -1,0 +1,5 @@
+[
+  { "name": "loki", "title": "Loki Patches" },
+  { "user": "MorpheApp", "repo": "morphe-cli", "tag": "latest" },
+  { "user": "lokesh-sparrow", "repo": "loki-patches", "tag": "latest" }
+]

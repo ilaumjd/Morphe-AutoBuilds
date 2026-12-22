@@ -4,7 +4,6 @@
       "app_name": "tiktok",
       "title": "TikTok",
       "source": "hushfeed",
-      "cli": "1.19.1",
       "release_suffix": false,
       "arches": ["arm64-v8a"]
     },
@@ -28,6 +27,13 @@
       "app_name": "chess",
       "title": "Chess.com",
       "source": "noams",
+      "release_suffix": true,
+      "arches": ["arm64-v8a"]
+    },
+    {
+      "app_name": "chatgpt",
+      "title": "ChatGPT",
+      "source": "loki",
       "release_suffix": true,
       "arches": ["arm64-v8a"]
     },
@@ -64,7 +70,6 @@
       "app_name": "truecaller",
       "title": "Truecaller",
       "source": "heval",
-      "cli": "1.18.1",
       "release_suffix": true,
       "arches": ["arm64-v8a"]
     },
@@ -79,7 +84,6 @@
       "app_name": "waze",
       "title": "Waze",
       "source": "forsigh",
-      "cli": "1.18.1",
       "release_suffix": true,
       "arches": ["arm64-v8a"]
     },
@@ -87,15 +91,13 @@
       "app_name": "telegram",
       "title": "Telegram",
       "source": "hushtelegram",
-      "cli": "1.18.1",
       "release_suffix": true,
       "arches": ["arm64-v8a"]
     },
     {
       "app_name": "discord",
       "title": "Discord",
-      "source": "venus",
-      "cli": "1.18.1",
+      "source": "bettercord",
       "release_suffix": false,
       "arches": ["arm64-v8a"]
     },
@@ -103,7 +105,6 @@
       "app_name": "instagram",
       "title": "Instagram",
       "source": "hushgram",
-      "cli": "1.18.1",
       "release_suffix": false,
       "arches": ["arm64-v8a"]
     },
@@ -146,7 +147,7 @@
     {
       "app_name": "stickerly",
       "title": "Sticker.ly",
-      "source": "rushiranpise",
+      "source": "waggbr",
       "release_suffix": true,
       "arches": ["arm64-v8a"]
     },

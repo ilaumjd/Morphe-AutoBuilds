@@ -15,6 +15,13 @@
       "additionalSettings": "{\"apkFilterRegEx\":\"^capcut-\"}"
     },
     {
+      "id": "com.openai.chatgpt",
+      "url": "https://github.com/ilaumjd/Morphe-AutoBuilds",
+      "author": "ilaumjd",
+      "name": "ChatGPT (Loki Patches)",
+      "additionalSettings": "{\"apkFilterRegEx\":\"^chatgpt-\"}"
+    },
+    {
       "id": "com.chess",
       "url": "https://github.com/ilaumjd/Morphe-AutoBuilds",
       "author": "ilaumjd",
@@ -39,7 +46,7 @@
       "id": "com.discord",
       "url": "https://github.com/ilaumjd/Morphe-AutoBuilds",
       "author": "ilaumjd",
-      "name": "Discord (Venus)",
+      "name": "Discord (Bettercord)",
       "additionalSettings": "{\"apkFilterRegEx\":\"^discord-\"}"
     },
     {
@@ -130,7 +137,7 @@
       "id": "com.snowcorp.stickerly.android",
       "url": "https://github.com/ilaumjd/Morphe-AutoBuilds",
       "author": "ilaumjd",
-      "name": "Sticker.ly (Rushiranpise)",
+      "name": "Sticker.ly (WaggBR)",
       "additionalSettings": "{\"apkFilterRegEx\":\"^stickerly-\"}"
     },
     {

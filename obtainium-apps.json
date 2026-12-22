@@ -102,7 +102,7 @@
       "id": "com.linkedin.android",
       "url": "https://github.com/ilaumjd/Morphe-AutoBuilds",
       "author": "ilaumjd",
-      "name": "LinkedIn (Michii)",
+      "name": "LinkedIn (Loki Patches)",
       "additionalSettings": "{\"apkFilterRegEx\":\"^linkedin-\"}"
     },
     {

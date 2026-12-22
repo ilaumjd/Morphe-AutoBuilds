@@ -133,7 +133,7 @@
     {
       "app_name": "linkedin",
       "title": "LinkedIn",
-      "source": "michii",
+      "source": "loki",
       "release_suffix": true,
       "arches": ["universal"]
     },

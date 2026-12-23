@@ -7,12 +7,11 @@ services:
     user: "${PUID:-1000}:${PGID:-1000}"
     # tini as PID 1: forwards stop signals so "docker stop" exits cleanly
     # instead of waiting out the timeout and ending in SIGKILL (exit 137).
-    init: true
     # Podman on SELinux hosts: the ./ bind mount is unreadable to the container without this.
     security_opt:
       - label=disable
-    # Podman (rootless): keep host uid 1000 mapped to container uid 1000 so the repo and state are writable.
     userns_mode: keep-id
+    # Podman (rootless): keep host uid 1000 mapped to container uid 1000 so the repo and state are writable.
     stop_grace_period: 30s
     environment:
       HOME: /tmp
@@ -25,6 +24,11 @@ services:
       NTFY_URL: ${NTFY_URL:-}
       NTFY_TOPIC: ${NTFY_TOPIC:-morphe}
       NTFY_TOKEN: ${NTFY_TOKEN:-}
+      # Weekly prune of apks/ after the daily build (scripts/clean_patched.py).
+      # CLEAN_EVERY_DAYS=0 disables it.
+      CLEAN_EVERY_DAYS: "7"
+      CLEAN_KEEP: "1"
+      CLEAN_ORIGINALS: "1"
     volumes:
       - ./:/workspace
       - build-state:/data/state
@@ -32,11 +36,15 @@ services:
     depends_on:
       - trawl
     restart: unless-stopped
+    labels:
+      io.containers.should-start-on-boot: "true"
 
   trawl:
     image: ghcr.io/germondai/trawl:latest
     shm_size: 1gb
     restart: unless-stopped
+    labels:
+      io.containers.should-start-on-boot: "true"
 
 volumes:
   build-state:

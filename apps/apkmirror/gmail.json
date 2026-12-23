@@ -4,7 +4,6 @@
   "type": "BUNDLE",
   "arch": "arm64-v8a",
   "dpi": "480-640dpi",
-  "match_version_code": true,
   "package": "com.google.android.gm",
   "version": "2026.11.02.1012472355.Release"
 }

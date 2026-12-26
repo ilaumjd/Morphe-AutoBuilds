@@ -26,8 +26,17 @@ GITHUB_OUTPUT="$output_file" python scripts/check_patch_updates.py \
 
 source "$output_file"
 if [ "$should_build" != true ]; then
-  echo "No patch-bundle updates found."
+  echo "No app patch updates found."
+  printf '{"built": [], "failed": [], "successful_apps": []}\n' > build-results.json
+  python scripts/finalize_patch_state.py \
+    --previous "$previous_state" \
+    --candidate "$candidate_state" \
+    --results build-results.json
   python scripts/notify_ntfy.py --previous "$previous_state" --candidate "$candidate_state" || true
+  cp "$candidate_state" patch-state.json
+  python scripts/publish_releases.py --state patch-state.json
+  cp "$candidate_state" "$previous_state"
+  rm -f patch-state.json build-results.json
   exit 0
 fi
 
@@ -35,12 +44,12 @@ fi
 rm -rf build-results.json download-results.json .patch-state.json patch-state.json release-notes.md
 set +e
 BUILD_DATE=$(date -u +%Y%m%d) \
-SOURCES_TO_BUILD="$sources_to_build" \
+APPS_TO_BUILD="$apps_to_build" \
 BUILD_RESULTS_PATH=download-results.json \
 python -m src download
 download_status=$?
 BUILD_DATE=$(date -u +%Y%m%d) \
-SOURCES_TO_BUILD="$sources_to_build" \
+APPS_TO_BUILD="$apps_to_build" \
 BUILD_RESULTS_PATH=build-results.json \
 python -m src patch
 patch_status=$?
@@ -61,18 +70,9 @@ download_args=()
 if [ -f download-results.json ]; then download_args=(--download-results download-results.json); fi
 python scripts/notify_ntfy.py --previous "$previous_state" --candidate "$candidate_state" "${results_args[@]}" "${download_args[@]}" || true
 
-# Publish only the APKs patched in this run (apks/patched keeps older builds): each app
-# gets its own release, titled "<App> <version>" so Obtainium can read a real version.
-# (Capture the dry run instead of piping it into "grep -q": with pipefail, grep closing the
-# pipe early makes python fail with a broken pipe and the publish step was skipped silently.)
-to_publish=""
-if [ -f build-results.json ]; then
-  to_publish=$(python scripts/publish_releases.py --results build-results.json --dry-run)
-fi
-if [ -n "$to_publish" ]; then
-  cp "$candidate_state" patch-state.json
-  python scripts/publish_releases.py --results build-results.json --state patch-state.json
-  cp "$candidate_state" "$previous_state"
-fi
+# Publish only APKs built in this run, then persist the per-app patch state.
+cp "$candidate_state" patch-state.json
+python scripts/publish_releases.py --results build-results.json --state patch-state.json
+cp "$candidate_state" "$previous_state"
 
 exit "$build_status"

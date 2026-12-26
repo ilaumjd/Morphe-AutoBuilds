@@ -363,6 +363,11 @@ def load_entries() -> list[dict]:
     }
     if configured_sources:
         entries = [entry for entry in entries if entry["source"] in configured_sources]
+    configured_apps = {
+        item for item in getenv("APPS_TO_BUILD", "").split(",") if item
+    }
+    if configured_apps:
+        entries = [entry for entry in entries if entry["app_name"] in configured_apps]
     if arch:
         entries = [{**e, "arches": [arch]} for e in entries]
     return entries
@@ -379,6 +384,7 @@ def main(stage: str = "all"):
     tools: dict[str, tuple[Path, Path, str]] = {}
     built, failed = [], []
     source_results: dict[str, list[bool]] = {}
+    app_results: dict[str, list[bool]] = {}
 
     for entry in entries:
         app_name, source = entry["app_name"], entry["source"]
@@ -440,11 +446,15 @@ def main(stage: str = "all"):
                     )
 
             source_results.setdefault(source, []).append(bool(apk_path))
+            app_results.setdefault(app_name, []).append(bool(apk_path))
             result = label if stage == "download" else apk_path
             (built if apk_path else failed).append(result or label)
 
     successful_sources = [
         source for source, results in source_results.items() if all(results)
+    ]
+    successful_apps = [
+        app for app, results in app_results.items() if all(results)
     ]
     Path(getenv("BUILD_RESULTS_PATH", "build-results.json")).write_text(
         json.dumps(
@@ -452,6 +462,7 @@ def main(stage: str = "all"):
                 "built": built,
                 "failed": failed,
                 "successful_sources": successful_sources,
+                "successful_apps": successful_apps,
             },
             indent=2,
         )

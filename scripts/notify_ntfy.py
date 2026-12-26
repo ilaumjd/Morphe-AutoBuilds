@@ -58,6 +58,12 @@ def build_message(previous: dict, candidate: dict, results: dict, downloads: dic
     lines = []
     lines.append("Patch bundle updates:")
     lines += [f"- {u}" for u in updates] or ["- none"]
+    apps_to_build = candidate.get("apps_to_build", [])
+    if apps_to_build:
+        lines.append("")
+        lines.append("Apps selected for rebuild:")
+        lines += [f"- {app}" for app in apps_to_build]
+
     if results:
         lines.append("")
         lines.append(f"Built APKs ({len(built)}):")

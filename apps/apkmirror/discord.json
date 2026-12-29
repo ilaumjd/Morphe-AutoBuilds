@@ -4,6 +4,5 @@
   "type": "BUNDLE",
   "arch": "universal",
   "dpi": "nodpi",
-  "package": "com.discord",
-  "version": "357.17"
+  "package": "com.discord"
 }
